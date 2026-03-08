@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitória Declarada - Protocolo de Guerra</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --container-bg: #111111;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary: #dc2626; /* Blood red */
+            --primary-hover: #b91c1c;
+            --accent: #ff4500;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background glow */
+        .ambient-glow {
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        main {
+            background-color: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Image */
+        .hero-img {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.2);
+            display: block;
+            border: 2px solid #222;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #ff4d4d, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .subtitle .highlight {
+            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* Download Button */
+        .cta-container {
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(to bottom right, var(--primary), var(--primary-hover));
+            color: white;
+            text-decoration: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        .cta-button:active {
+            transform: translateY(1px);
+        }
+
+        .cta-button svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+
+        /* Instructions section */
+        .instructions {
+            background-color: #0c0c0c;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: left;
+            margin: 2rem auto 0;
+            max-width: 600px;
+        }
+
+        .instructions h3 {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .instructions ul {
+            list-style: none;
+        }
+
+        .instructions li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            color: #d1d5db;
+            font-size: 1rem;
+        }
+
+        .instructions li:last-child {
+            margin-bottom: 0;
+        }
+
+        .instructions li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 1.1rem;
+        }
+
+        .instructions strong {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Support block */
+        .support {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .support a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .support a:hover {
+            color: #ff6b6b;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .cta-button {
+                font-size: 1.1rem;
+                padding: 1rem 1.5rem;
+                width: 100%;
+            }
+            main {
+                padding: 2rem 1.5rem;
+            }
+            .instructions {
+                padding: 1.5rem;
+            }
+        }
+        
+        .hidden-mobile {
+            display: block;
+        }
+        
+        @media (max-width: 500px) {
+            .hidden-mobile {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow"></div>
+
+    <main>
+        <img src="capa.png" alt="Capa Protocolo de Guerra" class="hero-img">
+        
+        <h1><span>Vitória Declarada!</span><br>O Protocolo Está em Suas Mãos</h1>
+        
+        <p class="subtitle">
+            Você acabou de declarar guerra ao vício. <br class="hidden-mobile">
+            Lembre-se: <span class="highlight">a fraqueza morre hoje</span>. Energia real vem do esforço, não de atalhos vazios.
+        </p>
+
+        <div class="cta-container">
+            <a href="ebook.pdf" download="Protocolo_de_Guerra.pdf" class="cta-button pulse" id="download-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Baixar o Protocolo Agora
+            </a>
+        </div>
+
+        <div class="instructions">
+            <h3>Seu Plano de Batalha Imediato:</h3>
+            <ul>
+                <li><strong>Gatilho zero:</strong> Instale um bloqueador no seu celular (como o BlockerX ou similar) agora mesmo. Não confie na força de vontade pura no primeiro dia.</li>
+                <li><strong>Marque o Território:</strong> Registre em um calendário de 7 em 7 dias. O foco não é 90 dias inalcançáveis, mas a vitória diária para sobreviver ao 'Deserto'.</li>
+                <li><strong>Leia o "Choque de Realidade":</strong> Abra o PDF assim que baixar e devore as primeiras páginas. Transforme sua 'Fúria' em energia para reconstruir sua vida.</li>
+            </ul>
+        </div>
+
+        <div class="support">
+            Precisa de ajuda com o acesso? Envie um e-mail para <br>
+            <a href="mailto:protocolodeguerra21@gmail.com">protocolodeguerra21@gmail.com</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>PROTOCOLO DE GUERRA &bull; Reconquiste sua vida em 21 dias &bull; 2026</p>
+    </footer>
+
+    <!-- Confetti Script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('download-btn');
+            
+            // Trigger confetti when clicking the download button
+            btn.addEventListener('click', (e) => {
+                const duration = 2.5 * 1000;
+                const end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#dc2626', '#ffffff', '#ff4500']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#dc2626', '#ffffff', '#ff4500']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+                
+                // Remove pulse after first click
+                btn.classList.remove('pulse');
+            });
+            
+            // Welcome confetti on page load
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#dc2626', '#333333', '#ffffff']
+                });
+            }, 600);
+        });
+    </script>
+</body>
+</html>
